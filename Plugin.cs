@@ -3,16 +3,18 @@ using UnityEngine;
 
 namespace PlayerTrackerPlus
 {
-    [BepInPlugin("dev.playertrackerplus.gorillatag", "PlayerTracker+", "1.0.0")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(Guid, Name, Version)]
+    public sealed class Plugin : BaseUnityPlugin
     {
-        void Awake()
+        private const string Guid = "dev.playertrackerplus.gorillatag";
+        private const string Name = "PlayerTracker+";
+        private const string Version = "1.0.0";
+
+        private void Awake()
         {
-            // gtag can destroy the bepinex object, so use our own
-            var obj = new GameObject("PlayerTracker+");
-            obj.hideFlags = HideFlags.HideAndDontSave;
-            DontDestroyOnLoad(obj);
-            obj.AddComponent<TrailManager>();
+            var trailRoot = new GameObject(Name) { hideFlags = HideFlags.HideAndDontSave };
+            DontDestroyOnLoad(trailRoot);
+            trailRoot.AddComponent<TrailManager>();
         }
     }
 }

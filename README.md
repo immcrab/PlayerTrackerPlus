@@ -1,8 +1,10 @@
 # PlayerTracker+
 
-Gorilla Tag mod (Steam, BepInEx 5) that draws a line behind every monke, in the same color as the monke. The lines don't fade, so you can see everywhere someone has been. Only you can see them.
+Every monke leaves a permanent streak behind them, matched to their fur color. Follow one to see everywhere that player has been. Nobody else in the room can see the streaks.
 
-A player's line goes away when they leave the room.
+When a player leaves the room, their streak goes with them.
+
+Works on the Steam version of Gorilla Tag with BepInEx 5.
 
 Only use it in modded or private rooms. Mods in public lobbies can get you banned.
 

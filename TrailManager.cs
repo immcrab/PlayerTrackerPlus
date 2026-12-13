@@ -3,34 +3,35 @@ using UnityEngine;
 
 namespace PlayerTrackerPlus
 {
-    public class TrailManager : MonoBehaviour
+    public sealed class TrailManager : MonoBehaviour
     {
-        Dictionary<VRRig, PlayerTrail> trails = new Dictionary<VRRig, PlayerTrail>();
+        private readonly Dictionary<VRRig, MonkeTrail> trails = new Dictionary<VRRig, MonkeTrail>();
 
-        void OnEnable() => VRRigCache.OnRigDeactivated += OnRigLeft;
-        void OnDisable() => VRRigCache.OnRigDeactivated -= OnRigLeft;
+        private void OnEnable() => VRRigCache.OnRigDeactivated += EraseTrail;
 
-        void LateUpdate()
+        private void OnDisable() => VRRigCache.OnRigDeactivated -= EraseTrail;
+
+        private void LateUpdate()
         {
-            foreach (var rig in VRRigCache.ActiveRigs)
+            foreach (VRRig monke in VRRigCache.ActiveRigs)
             {
-                if (rig == null) continue;
+                if (monke == null)
+                    continue;
 
-                if (!trails.TryGetValue(rig, out var trail))
+                if (!trails.TryGetValue(monke, out MonkeTrail trail))
                 {
-                    trail = new GameObject("Trail").AddComponent<PlayerTrail>();
-                    trail.transform.SetParent(transform, false);
-                    trails[rig] = trail;
+                    trail = MonkeTrail.Create(transform);
+                    trails.Add(monke, trail);
                 }
 
-                trail.Follow(rig.transform.position, rig.playerColor);
+                trail.Paint(monke.playerColor);
+                trail.Advance(monke.transform.position);
             }
         }
 
-        // rigs get reused for the next person who joins
-        void OnRigLeft(RigContainer container)
+        private void EraseTrail(RigContainer container)
         {
-            if (trails.Remove(container.Rig, out var trail))
+            if (trails.Remove(container.Rig, out MonkeTrail trail))
                 Destroy(trail.gameObject);
         }
     }
